@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Irregular Solid Volume Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        button {
+            padding: 10px 15px;
+            border: none;
+            background: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Volume Calculator</h2>
+
+    <p>Enter number of layers:</p>
+    <input type="number" id="layers" min="1"><br><br>
+
+    <button onclick="calculateVolume()">Start Calculation</button>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+function calculateVolume() {
+    let n = parseInt(document.getElementById("layers").value);
+    let totalVolume = 0;
+
+    if (isNaN(n) || n <= 0) {
+        alert("Please enter a valid number of layers!");
+        return;
+    }
+
+    for (let i = 1; i <= n; i++) {
+        let area = prompt("Layer " + i + ": Enter area");
+        if (area === null) return; // cancel
+
+        let height = prompt("Layer " + i + ": Enter height");
+        if (height === null) return; // cancel
+
+        area = parseFloat(area);
+        height = parseFloat(height);
+
+        if (isNaN(area) || isNaN(height)) {
+            alert("Invalid input! Please re-enter this layer.");
+            i--; // 👈 goes back (like backspace)
+            continue;
+        }
+
+        totalVolume += area * height;
+    }
+
+    document.getElementById("result").innerHTML =
+        "Total Volume: " + totalVolume + " cubic units";
+}
+</script>
+
+</body>
+</html>
